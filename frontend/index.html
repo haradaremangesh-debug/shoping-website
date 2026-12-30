@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NovaMart - AI Shopping</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#home" aria-label="NovaMart home">
+      <span class="brand-mark">N</span>
+      <span>NovaMart</span>
+    </a>
+    <nav class="nav-links" aria-label="Main navigation">
+      <a href="#products">Shop</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <button id="cartButton" class="icon-button" type="button" aria-label="Open shopping cart">
+      Cart <span id="cartCount" class="badge">0</span>
+    </button>
+  </header>
+
+  <main>
+    <section id="home" class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">Smart choices, simple shopping</p>
+        <h1>Products picked for your everyday life.</h1>
+        <p>Browse a curated dummy catalogue or ask our AI shopping assistant for help.</p>
+        <a class="primary-button" href="#products">Shop now</a>
+      </div>
+      <div class="hero-panel" aria-label="Featured shopping benefits">
+        <span>Fast delivery</span>
+        <strong>Quality picks</strong>
+        <span>AI assistance</span>
+      </div>
+    </section>
+
+    <section id="products" class="section">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Explore</p>
+          <h2>Featured products</h2>
+        </div>
+        <div id="loadingStatus" class="loading" role="status">Loading products...</div>
+      </div>
+      <div class="toolbar">
+        <label class="search-box">
+          <span>Search</span>
+          <input id="searchInput" type="search" placeholder="Search products" autocomplete="off">
+        </label>
+        <label class="category-box">
+          <span>Category</span>
+          <select id="categoryFilter">
+            <option value="">All categories</option>
+          </select>
+        </label>
+        <label class="category-box">
+          <span>Sort</span>
+          <select id="sortFilter">
+            <option value="">Recommended</option>
+            <option value="price_asc">Price: low to high</option>
+            <option value="price_desc">Price: high to low</option>
+          </select>
+        </label>
+        <label class="category-box">
+          <span>Max price</span>
+          <input id="maxPriceFilter" type="number" min="0" placeholder="Any">
+        </label>
+      </div>
+      <div id="errorMessage" class="error-message" role="alert" hidden></div>
+      <div id="productGrid" class="product-grid"></div>
+    </section>
+
+    <section id="assistant" class="section assistant-section">
+      <div class="assistant-intro">
+        <p class="eyebrow">Nova AI</p>
+        <h2>Shopping assistant</h2>
+        <p>Ask about products, specifications, prices, stock or comparisons.</p>
+        <button id="clearChat" class="secondary-button" type="button">Clear chat</button>
+      </div>
+      <div class="chat-panel">
+        <div id="chatMessages" class="chat-messages" aria-live="polite">
+          <div class="chat-message assistant-message">Hi! Tell me what you are looking for.</div>
+        </div>
+        <form id="chatForm" class="chat-form">
+          <input id="chatInput" type="text" maxlength="2000" placeholder="Ask about a product..." required>
+          <button class="primary-button" type="submit">Send</button>
+        </form>
+      </div>
+    </section>
+
+    <section id="about" class="section about-section">
+      <p class="eyebrow">About NovaMart</p>
+      <h2>Simple shopping with useful guidance</h2>
+      <p>This demo store uses a local dummy catalogue. Product details and AI answers are based only on that catalogue.</p>
+    </section>
+
+    <section id="contact" class="section contact-section">
+      <div>
+        <p class="eyebrow">Contact</p>
+        <h2>Need help?</h2>
+      </div>
+      <p>Email: support@example.com</p>
+    </section>
+  </main>
+
+  <aside id="cartDrawer" class="cart-drawer" aria-hidden="true">
+    <div class="cart-header">
+      <h2>Your cart</h2>
+      <button id="closeCart" class="icon-button" type="button" aria-label="Close cart">Close</button>
+    </div>
+    <div id="cartItems" class="cart-items"></div>
+    <div class="cart-footer">
+      <div class="total-row"><span>Total</span><strong id="cartTotal">₹0</strong></div>
+      <button id="checkoutButton" class="primary-button" type="button">Checkout</button>
+    </div>
+  </aside>
+  <div id="cartOverlay" class="overlay" hidden></div>
+
+  <dialog id="productDialog" class="product-dialog">
+    <button id="closeProductDialog" class="dialog-close" type="button" aria-label="Close">×</button>
+    <div id="productDetail"></div>
+  </dialog>
+
+  <button id="assistantToggle" class="assistant-toggle" type="button" aria-label="Open AI shopping assistant">
+    <span aria-hidden="true">✦</span>
+  </button>
+  <aside id="floatingAssistant" class="floating-assistant" aria-hidden="true">
+    <div class="floating-assistant-header">
+      <div>
+        <span class="eyebrow">Nova AI</span>
+        <strong>Shopping assistant</strong>
+      </div>
+      <button id="closeAssistant" class="icon-button" type="button" aria-label="Close assistant">×</button>
+    </div>
+    <div id="floatingMessages" class="floating-messages" aria-live="polite">
+      <div class="chat-message assistant-message">Hi! Tell me what you are looking for.</div>
+      <div class="suggested-questions">
+        <button type="button" data-question="Suggest a smartphone under ₹25000">Smartphones under ₹25,000</button>
+        <button type="button" data-question="Which laptop is best for students?">Laptops for students</button>
+        <button type="button" data-question="Show me products under ₹2000">Products under ₹2,000</button>
+      </div>
+    </div>
+    <form id="floatingChatForm" class="chat-form">
+      <input id="floatingChatInput" type="text" maxlength="1000" placeholder="Ask about products..." required>
+      <button class="primary-button" type="submit">Send</button>
+    </form>
+  </aside>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
